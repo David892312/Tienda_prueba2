@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />    
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style_scss.css">
+
+    <title>Tienda Adidas</title>
+</head>
+<body>
+    <header class="header">
+        <img class="header__logo" src="img/logo_ad.svg" alt="">
+        <section class="header__menu">
+            <nav class="header__nav">
+                <a class="header__link" aria-label="Ir al inicio">Home</a>
+                <a class="header__link" aria-label="Ir a sección nosotros">Nosotros</a>
+                <a class="header__link" aria-label="Ir a la Galeria">Galeria</a>
+                <a class="header__link" aria-label="Aqui puedes contactarnos">Contacto</a>
+            </nav>
+            <section class="header__user">
+                <img src="img/shopping-bag.svg" class="header__icon ">
+                <img src="img/user.svg" class="header__icon header__icon--secondary">
+            </section>
+        </section>
+    </header>
+
+    <main>
+        <section class="banner">
+            <h2>Productos Nuevos</h2>
+            <p> Conoce nuestros productos nuevos</p>
+        </section>
+
+        <article class="products">
+
+            <article class="products__item">
+                <img src="img/jersey.png" class="products__img " alt="Jersey Mexico">
+                <h3 class="products__title">Jersey México 2023</h3>
+                <p class="products__price">$1,000.00</p>
+                <button class="products__btn products__btn--disabled" id="openModalButton" aria-haspopup="dialog" aria-label="Da clic aqui para comprar articulo" aria-controls="registrationModal">Comprar</button>
+            </article>
+            <div id="registrationModal" class="modal" role="dialog" aria-labelledby="registrationModalTitle">
+                <div class="modal-content">
+                    <div class="modalHeader">
+                       <h3 id="registrationModalTitle" >Registro compra</h3>
+                        <button id="closeModalButton">X</button>
+                    </div>
+                    <div class="modalBody">
+                        <p>Registrate para recibir más información</p>
+                        <form>
+                            <label for="registrationEmail">Email:</label>
+                            <input type="email" id="registrationEmail" name="registrationEmail" required>
+                            <button type="submit">Registrar</button>
+                        </form>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <article class="products__item">
+                <img src="img/chamarra.png" class="products__img " alt="Chamarra Adidas de Hombre">
+                <h3 class="products__title">Chamarra Adidas M</h3>
+                <p class="products__price">$2,000.00</p>
+                <button class="products__btn">Comprar</button>
+            </article>
+
+            <article class="products__item">
+                <img src="img/tenis.png" class="products__img " alt="Tenis Adidas">
+                <h3 class="products__title">Tenis Adidas J20</h3>
+                <p class="products__price">$1,500.00</p>
+                <button class="products__btn products__btn--disabled">Comprar</button>
+            </article>
+
+            <article class="products__item">
+                <img src="img/jersey.png" class="products__img " alt="Jersey Mexico">
+                <h3 class="products__title">Jersey México 2023</h3>
+                <p class="products__price">$1,000.00</p>
+                <button class="products__btn">Comprar</button>
+            </article>
+
+            <article class="products__item">
+                <img src="img/chamarra.png" class="products__img " alt="Chamarra Adidas de Hombre">
+                <h3 class="products__title">Chamarra Adidas M</h3>
+                <p class="products__price">$2,000.00</p>
+                <button class="products__btn">Comprar</button>
+            </article>
+
+            <article class="products__item">
+                <img src="img/tenis.png" class="products__img " alt="Tenis Adidas">
+                <h3 class="products__title">Tenis Adidas J20</h3>
+                <p class="products__price">$1,500.00</p>
+                <button class="products__btn">Comprar</button>
+            </article>
+
+            <article class="products__item">
+                <img src="img/jersey.png" class="products__img " alt="Jersey Mexico">
+                <h3 class="products__title">Jersey México 2023</h3>
+                <p class="products__price">$1,000.00</p>
+                <button class="products__btn">Comprar</button>
+            </article>
+
+            <article class="products__item">
+                <img src="img/chamarra.png" class="products__img " alt="Chamarra Adidas de Hombre">
+                <h3 class="products__title">Chamarra Adidas M</h3>
+                <p class="products__price">$2,000.00</p>
+                <button class="products__btn products__btn--disabled">Comprar</button>
+            </article>
+
+            <article class="products__item">
+                <img src="img/tenis.png" class="products__img " alt="Tenis Adidas">
+                <h3 class="products__title">Tenis Adidas J20</h3>
+                <p class="products__price">$1,500.00</p>
+                <button class="products__btn">Comprar</button>
+            </article>
+
+        </section>
+
+        <section id="contactSection">
+            <h2>Contacto</h2>
+            <form>
+                <div>
+                    <label for="nombre">Nombre Completo:</label>
+                    <input name="name" id="nombre" type="text" required aria-label="Ingresa tu nombre completo">
+                </div>  
+    
+                <label>  Email:</label>
+                <input name="email" id="email" type="email" required>
+    
+                <label>Mensaje</label>
+               <textarea required></textarea>
+    
+               <button type="submit" aria-label="envia tu informacion de contacto">Enviar</button>
+            </form>
+    
+        </section>   
+
+        <section class="cart">
+            <h2>CARRITO</h2>
+            <div>
+                <img src="img/chamarra.png" alt="">
+                <p>Chamarra</p>
+                <p>$1,700</p>
+                
+                <i><img src="img/cerrar.png" alt="Icono Quitar" class="delete_ico"></i>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <script>
+        const registrationModal = document.getElementById('registrationModal');
+        const openModalButton = document.getElementById('openModalButton');
+        const closeModalButton = document.getElementById('closeModalButton');
+
+        openModalButton.addEventListener('click', function(){
+            registrationModal.style.display = 'block';
+        });
+
+        closeModalButton.addEventListener('click', function(){
+            registrationModal.style.display = 'none';
+        });
+
+    </script>
+    
+</body>
+</html>
