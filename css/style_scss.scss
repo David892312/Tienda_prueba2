@@ -1,0 +1,248 @@
+// Variables
+$color-text: #1d1d1d;
+$color-bg: #ffffff;
+$color-dark: #333;
+$color-light-gray: #e8e8e8;
+$font-primary: "Lexend", Arial, Helvetica, sans-serif;
+$font-secondary: Montserrat, Arial, Helvetica, sans-serif;
+
+// Mixins
+@mixin flex($justify: space-between, $align: center, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+@mixin button($bg: $color-dark, $color: #fff) {
+  display: block;
+  border: none;
+  background-color: $bg;
+  color: $color;
+  border-radius: 20px;
+  width: 100%;
+  padding: 10px 0;
+  text-align: center;
+  font-weight: 600;
+  font-family: $font-secondary;
+}
+
+// Estilos Generales
+body {
+  width: 100%;
+  font-size: 15px;
+  font-weight: 300;
+  color: $color-text;
+  font-family: $font-primary;
+  margin: 0;
+}
+
+header {
+  width: 100%;
+  padding: 15px 40px;
+  background-color: $color-bg;
+  @include flex;
+  box-sizing: border-box;
+
+    &__logo {
+        width: 120px;
+    }
+
+  &__menu {
+    @include flex($gap: 50px);
+  }
+
+  &__nav {
+    @include flex($gap: 20px);
+  }
+
+  &__link {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  &__user {
+    @include flex($gap: 10px);
+  }
+
+  &__icon {
+    cursor: pointer;
+    &--secondary {
+      opacity: 0.4;
+    }
+  }
+}
+
+.banner {
+  width: 100%;
+  padding: 60px 0;
+  text-align: center;
+  background: url(../img/banner.jpg) no-repeat center 60% / cover;
+  color: #fff;
+
+  h2 {
+    font-weight: 600;
+    font-size: 30px;
+    margin: 10px;
+  }
+
+  p {
+    font-size: 25px;
+    opacity: 0.7;
+  }
+}
+
+.products {
+  width: 80%;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px 20px;
+
+  article {
+    cursor: pointer;
+    text-align: center;
+  }
+
+  img {
+    width: 200px;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-weight: 500;
+    font-size: 17px;
+    margin-bottom: 5px;
+  }
+
+  p {
+    font-weight: 300;
+    font-size: 15px;
+  }
+
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  &__btn {
+    @include button;
+    &--disabled {
+      background-color: $color-light-gray;
+    }
+  }
+}
+
+.cart {
+  width: 500px;
+  background-color: $color-bg;
+  padding: 25px;
+  box-sizing: border-box;
+  height: 100%;
+  position: fixed;
+  right: -100%;
+  top: 100px;
+  box-shadow: -19px -1px 22px -15px rgba(0, 0, 0, 0.3);
+
+  h2 {
+    width: 100%;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 25px 0;
+  }
+
+  div {
+    border-bottom: 1px solid $color-dark;
+    @include flex;
+    padding: 15px;
+
+    p:nth-child(3) {
+      font-weight: 500;
+    }
+
+    i {
+      width: 20px;
+      cursor: pointer;
+    }
+  }
+
+  .delete_ico {
+    width: 100%;
+  }
+}
+
+// Media Queries
+@media (max-width: 820px) {
+  header {
+    padding: 15px;
+
+    > img {
+      width: 60px;
+    }
+
+    i {
+      width: 30px;
+    }
+  }
+
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+    img {
+      width: 150px;
+    }
+  }
+
+  .cart {
+    width: 400px;
+    top: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    padding: 30px 0;
+
+    h2 {
+      font-size: 18px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  .products {
+    grid-template-columns: 1fr;
+    padding: 10px;
+
+    img {
+      width: 100%;
+      max-width: 200px;
+      margin-bottom: 10px;
+    }
+  }
+
+  .cart {
+    width: 100%;
+    box-shadow: none;
+
+    h2 {
+      padding: 15px 0;
+    }
+
+    div {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    img {
+      width: 100px;
+    }
+  }
+}
